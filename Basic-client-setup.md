@@ -9,5 +9,11 @@ Client is configured through `Action<BungieClientSettings>` which contains follo
 * `SpecifyApplicationScopes(ApplicationScopes scopes)` - specifies which scopes will be used in app so that unwanted methods wouldn't be called
 * `EnableLogging(LogListener.NewMessageEvent onLog)` - enables logging in client and adds listener for logging
 * `SetAppConcurrencyLevel(int level)` - sets up concurrency levels for Concurrent Dictionaries for definition repository
+* `SetLocales(BungieLocales[] locales)` - Specifies which locales can be loaded in this app.
+* `ExcludeDefinitionsFromLoading(DefinitionsEnum[] definitions)` - Specifies which definitions will be ignored from loading
+* `PremapDefinitions()` - instructs repository to map all `DefinitionsHashPointer<T>` after loading definitions.
+* `LoadAllDefinitionsOnStartup(bool waitEverythingToLoad)` - instructs client to load all definitions from provider on startup
+* `UseDefinitionProvider(DefinitionProvider provider)` - instructs client to use specific `DefinitionProvider`
+
 
 
