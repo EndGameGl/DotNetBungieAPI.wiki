@@ -14,6 +14,6 @@ Client is configured through `Action<BungieClientSettings>` which contains follo
 * `PremapDefinitions()` - instructs repository to map all `DefinitionsHashPointer<T>` after loading definitions.
 * `LoadAllDefinitionsOnStartup(bool waitEverythingToLoad)` - instructs client to load all definitions from provider on startup
 * `UseDefinitionProvider(DefinitionProvider provider)` - instructs client to use specific `DefinitionProvider`
-
-
-
+* `TryLoadManifestVersion(string version)` - Forces app to look up different manifest version available to load
+* `SetUpdateBehaviour(bool shouldCheckUpdates, bool keepOldVersions)` - Sets up how manifest updater will work.
+* `UseDefaultProvider(string filePath)` - uses default definition provider (sqlite)
