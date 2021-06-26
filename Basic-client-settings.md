@@ -1,0 +1,1 @@
+This page will include guide on how to set up IBungieClient.
