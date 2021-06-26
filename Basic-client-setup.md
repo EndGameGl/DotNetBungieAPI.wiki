@@ -4,10 +4,10 @@
 
 # Configuration
 Client is configured through `Action<BungieClientSettings>` which contains following methods:
-* AddApiKey(string key) - adds bungie.net app api key 
-* AddClientIdAndSecret(int id, string secret) - add bungie.net app id and secret
-* SpecifyApplicationScopes(ApplicationScopes scopes) - specifies which scopes will be used in app so that unwanted methods wouldn't be called
-* EnableLogging(LogListener.NewMessageEvent onLog) - enables logging in client and adds listener for logging
-* SetAppConcurrencyLevel(int level) - sets up concurrency levels for Concurrent Dictionaries for definition repository
+* `AddApiKey(string key)` - adds bungie.net app api key 
+* `AddClientIdAndSecret(int id, string secret)` - add bungie.net app id and secret
+* `SpecifyApplicationScopes(ApplicationScopes scopes)` - specifies which scopes will be used in app so that unwanted methods wouldn't be called
+* `EnableLogging(LogListener.NewMessageEvent onLog)` - enables logging in client and adds listener for logging
+* `SetAppConcurrencyLevel(int level)` - sets up concurrency levels for Concurrent Dictionaries for definition repository
 
 
