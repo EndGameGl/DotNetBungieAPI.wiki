@@ -1,4 +1,4 @@
-# There are two main ways to get `IBungieClient` instance:
+# Getting `IBungieClient` instance:
 1. Create an instance with your own `IServiceCollection` or without any at all: <br/>
 ```
 var client = BungieApiBuilder.GetApiClient(
