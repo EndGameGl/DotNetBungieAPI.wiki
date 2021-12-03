@@ -1,19 +1,34 @@
-# There are two main ways to create api client:
-1. BungieApiBuilder.GetApiClient, standalone method to create api client
-2. IServiceCollection.UseBungieApiClient, extension method to inject api client into ASP.Net services
+# There are two main ways to get `IBungieClient` instance:
+1. Create an instance with your own `IServiceCollection` or without any at all: <br/>
+```
+var client = BungieApiBuilder.GetApiClient(
+                 Action<BungieClientConfiguration> configure,
+                 IServiceCollection serviceCollection = null);
+```
+2. Use extension method to inject api client into ASP.Net services: <br/>
+```
+UseBungieApiClient(
+    this IServiceCollection serviceCollection,
+    Action<BungieClientConfiguration> configure);
+```
 
-# Configuration
-Client is configured through `Action<BungieClientSettings>` which contains following methods:
-* `AddApiKey(string key)` - adds bungie.net app api key 
-* `AddClientIdAndSecret(int id, string secret)` - add bungie.net app id and secret
-* `SpecifyApplicationScopes(ApplicationScopes scopes)` - specifies which scopes will be used in app so that unwanted methods wouldn't be called
-* `EnableLogging(LogListener.NewMessageEvent onLog)` - enables logging in client and adds listener for logging
-* `SetAppConcurrencyLevel(int level)` - sets up concurrency levels for Concurrent Dictionaries for definition repository
-* `SetLocales(BungieLocales[] locales)` - Specifies which locales can be loaded in this app.
-* `ExcludeDefinitionsFromLoading(DefinitionsEnum[] definitions)` - Specifies which definitions will be ignored from loading
-* `PremapDefinitions()` - instructs repository to map all `DefinitionsHashPointer<T>` after loading definitions.
-* `LoadAllDefinitionsOnStartup(bool waitEverythingToLoad)` - instructs client to load all definitions from provider on startup
-* `UseDefinitionProvider(DefinitionProvider provider)` - instructs client to use specific `DefinitionProvider`
-* `TryLoadManifestVersion(string version)` - Forces app to look up different manifest version available to load
-* `SetUpdateBehaviour(bool shouldCheckUpdates, bool keepOldVersions)` - Sets up how manifest updater will work.
-* `UseDefaultProvider(string filePath)` - uses default definition provider (sqlite)
+# Configuring properties
+Client is configured through `Action<BungieClientConfiguration>` which contains following properties:
+* `ApiKey` - Application API key. You can find one at https://www.bungie.net/en/Application.
+* `ClientId` - Application OAuth client ID. You can find one at https://www.bungie.net/en/Application.
+* `ClientSecret` - Application OAuth client secret. You can find one at https://www.bungie.net/en/Application.
+* `ApplicationScopes` - Only specified scope API operations will be allowed to run in this app.
+* `CacheDefinitions` - Caches definitions to repository if not present currently after fetching from provider.
+
+# Configuring services
+Services are configured through `Action<BungieClientConfiguration>` which contains 2 methods for each service:
+- UseDefault...
+- UseCustom... 
+<br/> <br/>
+Basic services are used with methods:
+- `UseDefaultLogger(Action<DotNetBungieApiLoggerConfiguration> configure)`
+- `UseDefaultBungieNetJsonSerializer(Action<DotNetBungieApiJsonSerializerConfiguration> configure)`
+- `UseDefaultHttpClient(Action<DotNetBungieApiHttpClientConfiguration> configure)`
+- `UseDefaultAuthorizationHandler()`
+- `UseDefaultDefinitionProvider(Action<DotNetBungieApiDefaultDefinitionProviderConfiguration> configure)`
+- `UseDefaultDefinitionRepository(Action<DefaultDestiny2DefinitionRepositoryConfiguration> configure)`
