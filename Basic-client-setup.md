@@ -30,5 +30,5 @@ Basic services are used with methods:
 - `UseDefaultBungieNetJsonSerializer(Action<DotNetBungieApiJsonSerializerConfiguration> configure)`
 - `UseDefaultHttpClient(Action<DotNetBungieApiHttpClientConfiguration> configure)`
 - `UseDefaultAuthorizationHandler()`
-- `UseDefaultDefinitionProvider(Action<DotNetBungieApiDefaultDefinitionProviderConfiguration> configure)`
+- `DefinitionProvider` isn't included in this library by default
 - `UseDefaultDefinitionRepository(Action<DefaultDestiny2DefinitionRepositoryConfiguration> configure)`
